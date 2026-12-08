@@ -593,9 +593,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         SCREEN 1: PAYMENT DISTRIBUTION
-    ========================================================================= -->
+    <!-- SCREEN 1: PAYMENT DISTRIBUTION -->
     <div id="screen-blocks" class="screen-container active">
         <div class="screen-mode-title">
             <span>SCREEN 1: Payment Distribution Screen (`PaymentDistributionBlocks.razor` & `GridForm.razor`)</span>
@@ -695,13 +693,13 @@
                     <input type="text" class="cgt-input" placeholder="ICN Number" value="" style="width: 110px;">
                 </div>
 
-                <!-- NEW FIELD 1: Incoming Claim Status (Raw CLP02 + Description) -->
+                <!-- FIELD 1: Incoming Claim Status -->
                 <div class="cgt-input-field">
                     <label style="color: #0284c7;">Incoming Claim Status</label>
                     <input type="text" id="screen1-incoming-status" class="cgt-input" value="19 - Processed as Primary, Forwarded" readonly style="width: 230px; font-weight: 700; background: #f0f9ff; border-color: #bae6fd; color: #0369a1;">
                 </div>
 
-                <!-- EXISTING FIELD 2: Payer Sequence (Numeric Sequence 1, 2, 3) -->
+                <!-- FIELD 2: Payer Sequence -->
                 <div class="cgt-input-field">
                     <label style="color: #0284c7;">Payer Sequence</label>
                     <select id="screen1-payer-seq" class="cgt-input" style="width: 160px; font-weight: 600;">
@@ -780,9 +778,7 @@
         </table>
     </div>
 
-    <!-- =========================================================================
-         SCREEN 2: DISTRIBUTION PREVIEW
-    ========================================================================= -->
+    <!-- SCREEN 2: DISTRIBUTION PREVIEW -->
     <div id="screen-preview" class="screen-container">
         <div class="screen-mode-title">
             <span>SCREEN 2: Distribution Preview Drawer (`DistributionPreview.razor`)</span>
@@ -805,7 +801,6 @@
             </div>
 
             <div class="preview-grid-4col">
-                <!-- Column 1 -->
                 <div class="preview-col">
                     <p><span class="preview-label">Claim Number:</span> <span class="preview-val">20261208-000000049</span></p>
                     <p><span class="preview-label">Distribution Type:</span> <span class="preview-val">Payment</span></p>
@@ -816,18 +811,15 @@
                     <p><span class="preview-label">Member ID:</span> <span class="preview-val">2026120217132HOTFIXPAT013</span></p>
                 </div>
 
-                <!-- Column 2 (Where both fields live) -->
                 <div class="preview-col">
                     <p><span class="preview-label">Payment Number:</span> <a href="#" style="color: #0284c7; font-weight: 600;">CRPCVCP-20261208-000000007</a></p>
                     <p><span class="preview-label">Matched Bundle ID:</span> <a href="#" style="color: #0284c7; font-weight: 600;">View</a></p>
                     
-                    <!-- FIELD 1: Incoming Claim Status -->
                     <p style="background: #f0f9ff; padding: 2px 4px; border-radius: 2px; border: 1px solid #bae6fd;">
                         <span class="preview-label" style="color: #0284c7; font-weight: 700;">Incoming Status:</span> 
                         <span id="screen2-incoming-status" class="preview-val" style="color: #0369a1;">19 - Processed as Primary, Forwarded</span>
                     </p>
 
-                    <!-- FIELD 2: Payer Sequence -->
                     <p><span class="preview-label">Payer Sequence:</span> <span id="screen2-payer-seq" class="preview-val">1</span></p>
                     
                     <p><span class="preview-label">Status:</span> <span class="preview-val" id="screen2-status">ReadyToPost</span></p>
@@ -836,7 +828,6 @@
                     <p><span class="preview-label">Modifiers:</span> <span class="preview-val">--</span></p>
                 </div>
 
-                <!-- Column 3 -->
                 <div class="preview-col">
                     <p><span class="preview-label">Billed:</span> <span class="preview-val">$1,200.00</span></p>
                     <p><span class="preview-label">Allowed:</span> <span class="preview-val" id="screen2-allowed">--</span></p>
@@ -847,7 +838,6 @@
                     <p><span class="preview-label">Created On:</span> <span class="preview-val">12/08/2026</span></p>
                 </div>
 
-                <!-- Column 4 (Adjustments Table + View Details button) -->
                 <div class="preview-col">
                     <span class="preview-label" style="font-weight: 700;">Adjustments</span>
                     <table class="eob-table">
@@ -875,9 +865,7 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         SCREEN 3: DISTRIBUTION DETAILS
-    ========================================================================= -->
+    <!-- SCREEN 3: DISTRIBUTION DETAILS -->
     <div id="screen-details" class="screen-container">
         <div class="screen-mode-title">
             <span>SCREEN 3: Distribution Details Page (`DistributionDetailAuthorizedView.razor`)</span>
@@ -892,7 +880,6 @@
         </div>
 
         <div class="dist-details-wrapper">
-            <!-- Left Pane: Metadata, Claim Details, Patient Details -->
             <div class="dist-left-pane">
                 <div class="details-header-title">
                     <span>Distribution Details</span>
@@ -920,13 +907,11 @@
                             <td><a href="#" style="color: #0284c7; font-weight: 600;">View</a></td>
                         </tr>
 
-                        <!-- NEW FIELD 1: Incoming Claim Status -->
                         <tr style="background: #f0f9ff;">
                             <td style="color: #0284c7; font-weight: 700;">Incoming Claim Status:</td>
                             <td id="screen3-incoming-status" style="color: #0369a1; font-weight: 700;">19 - Processed as Primary, Forwarded</td>
                         </tr>
 
-                        <!-- EXISTING FIELD 2: Payer Sequence -->
                         <tr>
                             <td>Payer Sequence:</td>
                             <td id="screen3-payer-seq">1</td>
@@ -975,7 +960,6 @@
                 </div>
             </div>
 
-            <!-- Right Pane: Events & Distribution History Tabs -->
             <div class="dist-right-pane">
                 <div class="events-tab-bar">
                     <div class="events-tab-links">
@@ -988,7 +972,6 @@
                     </div>
                 </div>
 
-                <!-- Event Accordion Items -->
                 <div class="accordion-item">
                     <span>ROBIN.TIWARI@CEDARGATE.COM CREATED AT 12/08/2026 05:40:17 AM</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
@@ -1019,41 +1002,35 @@
         <span>Version: feature/ECE-17215-ar-retain</span>
     </footer>
 
-    <!-- Tested Tab & Scenario Controller -->
+    <!-- Tab & Scenario Controller -->
     <script>
         function showScreen(screenId, btnElement) {
-            // Hide all containers
             var containers = document.querySelectorAll('.screen-container');
             for (var i = 0; i < containers.length; i++) {
                 containers[i].classList.remove('active');
             }
 
-            // Un-highlight all tab buttons
             var buttons = document.querySelectorAll('.screen-tab-btn');
             for (var j = 0; j < buttons.length; j++) {
                 buttons[j].classList.remove('active');
             }
 
-            // Show target screen
             var target = document.getElementById(screenId);
             if (target) {
                 target.classList.add('active');
             }
 
-            // Highlight clicked button
             if (btnElement) {
                 btnElement.classList.add('active');
             }
         }
 
         function showAllScreens(btnElement) {
-            // Show all containers stacked
             var containers = document.querySelectorAll('.screen-container');
             for (var i = 0; i < containers.length; i++) {
                 containers[i].classList.add('active');
             }
 
-            // Un-highlight all tab buttons
             var buttons = document.querySelectorAll('.screen-tab-btn');
             for (var j = 0; j < buttons.length; j++) {
                 buttons[j].classList.remove('active');
@@ -1129,7 +1106,7 @@
                 payerSeqText: 'Processed As Primary',
                 payerSeqNum: '1',
                 badgeText: '<i class="fa-solid fa-circle-info"></i> Predetermination',
-                badgeClass: 'badge-info',
+                badgeClass: 'badge-crossover',
                 paid: '$0.00',
                 allowed: '$1,100.00',
                 adj: '$100.00',
