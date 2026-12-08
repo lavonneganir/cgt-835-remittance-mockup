@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cedar Gate AR - 835 Status Handling Production Mockup</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --cgt-blue: #005696;
+            --cgt-dark-blue: #003e6b;
+            --cgt-border: #d1d5db;
+            --cgt-border-light: #e5e7eb;
+            --cgt-bg: #f3f4f6;
+            --cgt-text: #374151;
+            --cgt-text-muted: #6b7280;
+            --cgt-input-bg: #ffffff;
+            --cgt-btn-blue: #0284c7;
+            
+            /* Status Badges */
+            --badge-crossover-bg: #e0f2fe;
+            --badge-crossover-text: #0284c7;
+            --badge-crossover-border: #bae6fd;
+            
+            --badge-denied-bg: #fee2e2;
+            --badge-denied-text: #dc2626;
+            --badge-denied-border: #fecaca;
+            
+            --badge-warn-bg: #fef3c7;
+            --badge-warn-text: #d97706;
+            --badge-warn-border: #fde68a;
+
+            --badge-info-bg: #f3e8ff;
+            --badge-info-text: #7e22ce;
+            --badge-info-border: #e9d5ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb;
+            color: var(--cgt-text);
+            font-size: 11px;
+            padding: 10px;
+        }
+
+        /* Mockup Controls Header */
+        .mockup-toolbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .screen-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .screen-tab-btn {
+            background: #334155;
+            color: #f1f5f9;
+            border: 1px solid #475569;
+            padding: 5px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+
+        .screen-tab-btn:hover {
+            background: #475569;
+        }
+
+        .screen-tab-btn.active {
+            background: #0284c7;
+            border-color: #38bdf8;
+            color: #ffffff;
+        }
+
+        .scenario-select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .scenario-select-wrap select {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #94a3b8;
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        /* Screen Wrapper */
+        .screen-container {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--cgt-border);
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .screen-container.active {
+            display: block !important;
+        }
+
+        .screen-mode-title {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155;
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            vertical-align: middle;
+        }
+
+        .badge-crossover {
+            background-color: var(--badge-crossover-bg);
+            color: var(--badge-crossover-text);
+            border: 1px solid var(--badge-crossover-border);
+        }
+
+        .badge-denied {
+            background-color: var(--badge-denied-bg);
+            color: var(--badge-denied-text);
+            border: 1px solid var(--badge-denied-border);
+        }
+
+        .badge-misdirected {
+            background-color: var(--badge-warn-bg);
+            color: var(--badge-warn-text);
+            border: 1px solid var(--badge-warn-border);
+        }
+
+        .badge-info {
+            background-color: var(--badge-info-bg);
+            color: var(--badge-info-text);
+            border: 1px solid var(--badge-info-border);
+        }
+
+        /* Status 23 Warning Banner */
+        .status-23-banner {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-left: 4px solid #d97706;
+            color: #92400e;
+            padding: 6px 12px;
+            font-size: 11px;
+            margin: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 2px;
+        }
+
+        .status-23-banner strong {
+            color: #78350f;
+        }
+
+        /* -------------------------------------------------------------
+           SCREEN 1: PAYMENT DISTRIBUTION
+        ------------------------------------------------------------- */
+        .payment-top-bar {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .payment-top-bar h2 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .payment-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 20px;
+            padding: 6px 14px;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 11px;
+            gap: 6px;
+        }
+
+        .meta-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .meta-label {
+            color: var(--cgt-text-muted);
+        }
+
+        .meta-val {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .distributions-bar {
+            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .dist-tabs {
+            display: flex;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .dist-tab-active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 2px;
+        }
+
+        .dist-tab-inactive {
+            color: #2563eb;
+            cursor: pointer;
+        }
+
+        .dist-summary-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+        }
+
+        .allocated-success-msg {
+            text-align: center;
+            color: #16a34a;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px;
+        }
+
+        .claim-accordion-header {
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #005696;
+            font-size: 11px;
+        }
+
+        .claim-input-rows {
+            padding: 8px 14px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cgt-input {
+            border: 1px solid #cbd5e1;
+            border-radius: 2px;
+            padding: 3px 6px;
+            font-size: 11px;
+            color: #1e293b;
+            height: 24px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .cgt-input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cgt-input-field label {
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #005696;
+            margin-bottom: 1px;
+        }
+
+        .cgt-btn-outline {
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            color: #475569;
+            padding: 2px 10px;
+            font-size: 11px;
+            border-radius: 2px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .ar-grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .ar-grid-table th {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 4px 6px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid #d1d5db;
+            border-right: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .ar-grid-table td {
+            padding: 4px 6px;
+            border-bottom: 1px solid #e5e7eb;
+            border-right: 1px solid #f3f4f6;
+            white-space: nowrap;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .totals-row {
+            background: #f9fafb;
+            font-weight: 700;
+        }
+
+        /* -------------------------------------------------------------
+           SCREEN 2: DISTRIBUTION PREVIEW
+        ------------------------------------------------------------- */
+        .preview-card {
+            padding: 12px 16px;
+            background: #ffffff;
+        }
+
+        .preview-card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #4b5563;
+        }
+
+        .preview-grid-4col {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 1fr 1.2fr;
+            gap: 16px;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        .preview-col p {
+            margin-bottom: 2px;
+        }
+
+        .preview-label {
+            color: #4b5563;
+        }
+
+        .preview-val {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .eob-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10.5px;
+            margin-top: 4px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .eob-table th {
+            background: #f9fafb;
+            padding: 3px 6px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+
+        .eob-table td {
+            padding: 3px 6px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .preview-bottom-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .btn-view-details {
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-view-details:hover {
+            background: #0369a1;
+        }
+
+        /* -------------------------------------------------------------
+           SCREEN 3: DISTRIBUTION DETAILS
+        ------------------------------------------------------------- */
+        .dist-details-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            min-height: 480px;
+        }
+
+        .dist-left-pane {
+            border-right: 1px solid #e5e7eb;
+            padding: 12px 16px;
+        }
+
+        .dist-right-pane {
+            background: #fdfdfd;
+            padding: 12px 16px;
+        }
+
+        .details-header-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .meta-list-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .meta-list-table td {
+            padding: 3px 0;
+        }
+
+        .meta-list-table td:first-child {
+            color: #4b5563;
+            width: 140px;
+        }
+
+        .meta-list-table td:last-child {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .details-sub-header {
+            font-size: 12px;
+            font-weight: 700;
+            color: #374151;
+            margin: 10px 0 6px 0;
+            border-bottom: 1px solid #f3f4f6;
+            padding-bottom: 3px;
+        }
+
+        .two-col-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .events-tab-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+        }
+
+        .events-tab-links {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .events-tab-links span.active {
+            color: #0284c7;
+            border-bottom: 2px solid #0284c7;
+            padding-bottom: 2px;
+        }
+
+        .accordion-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 2px;
+            padding: 6px 8px;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+
+        .app-footer {
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #6b7280;
+            padding: 4px 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mockup Navigation Toolbar -->
+    <div class="mockup-toolbar">
+        <div class="screen-tabs">
+            <button id="btn-screen1" class="screen-tab-btn active" onclick="showScreen('screen-blocks', this)">1. Payment Distribution Screen</button>
+            <button id="btn-screen2" class="screen-tab-btn" onclick="showScreen('screen-preview', this)">2. Distribution Preview</button>
+            <button id="btn-screen3" class="screen-tab-btn" onclick="showScreen('screen-details', this)">3. Distribution Details</button>
+            <button id="btn-all" class="screen-tab-btn" style="background: #475569;" onclick="showAllScreens(this)">View All Stacked</button>
+        </div>
+
+        <div class="scenario-select-wrap">
+            <label for="statusScenario"><strong>Status Code Scenario:</strong></label>
+            <select id="statusScenario" onchange="applyScenario(this.value)">
+                <option value="19" selected>Status 19: Processed as Primary, Forwarded (Payer 1)</option>
+                <option value="4">Status 4: Denied ($0 Paid) (Payer 1)</option>
+                <option value="23">Status 23: Not Our Claim, Forwarded (EZ-CAP Host Alert)</option>
+                <option value="20">Status 20: Processed as Secondary, Forwarded (Payer 2)</option>
+                <option value="25">Status 25: Predetermination Pricing Only</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         SCREEN 1: PAYMENT DISTRIBUTION
+    ========================================================================= -->
+    <div id="screen-blocks" class="screen-container active">
+        <div class="screen-mode-title">
+            <span>SCREEN 1: Payment Distribution Screen (`PaymentDistributionBlocks.razor` & `GridForm.razor`)</span>
+            <span style="font-weight: normal; opacity: 0.8;">Shows Claim Header with Incoming Status + Payer Sequence</span>
+        </div>
+
+        <div class="payment-top-bar">
+            <h2>Payment: CRPCVCP-20261208-000000007 <i class="fa-solid fa-lock" style="font-size: 11px; color: #6b7280;"></i></h2>
+            <div style="display: flex; gap: 8px;">
+                <i class="fa-solid fa-pen-to-square" style="color: #6b7280; cursor: pointer;"></i>
+                <i class="fa-solid fa-trash" style="color: #6b7280; cursor: pointer;"></i>
+            </div>
+        </div>
+
+        <div class="payment-meta-grid">
+            <div class="meta-col">
+                <span class="meta-label">Payment Amount: <strong class="meta-val">$1,000.00</strong></span>
+                <span class="meta-label">Check Date: <strong>12/08/2026</strong></span>
+            </div>
+            <div class="meta-col">
+                <span class="meta-label">Allocated Amount: <strong class="meta-val">$1,000.00</strong></span>
+                <span class="meta-label">Status: <strong>ReadyToPost</strong></span>
+            </div>
+            <div class="meta-col">
+                <span class="meta-label">Remaining Amount: <strong class="meta-val">$0.00</strong></span>
+                <span class="meta-label">Created By: <strong>robin.tiwari@cedargate.com</strong></span>
+            </div>
+            <div class="meta-col">
+                <span class="meta-label">Payer: <strong>AETNA US HEALTHCARE</strong></span>
+                <span class="meta-label">Pay Method: <strong>Check</strong></span>
+            </div>
+            <div>
+                <span class="meta-label">Ref: <strong>dec8001</strong></span>
+            </div>
+        </div>
+
+        <div class="distributions-bar">
+            <div class="dist-tabs">
+                <span class="dist-tab-active">All (1)</span>
+                <span class="dist-tab-inactive">Errors (0)</span>
+                <span class="dist-tab-inactive">Warnings (1)</span>
+            </div>
+
+            <div class="dist-summary-stats">
+                <input type="text" placeholder="i.e. Claim ID, Patient Name..." class="cgt-input" style="width: 170px;">
+                <span>BILLED <strong>$1,200.00</strong></span>
+                <span>ALLOWED <strong id="screen1-summary-allowed">$0.00</strong></span>
+                <span>ADJUSTMENTS <strong id="screen1-summary-adj">$50.00</strong></span>
+                <span>PAID <strong id="screen1-summary-paid">$1,000.00</strong></span>
+            </div>
+
+            <button class="cgt-btn-outline" style="font-size: 10px;">Collapse All</button>
+        </div>
+
+        <div class="allocated-success-msg">Payment Amount is fully allocated.</div>
+
+        <!-- Status 23 Warning Banner -->
+        <div id="screen1-banner-23" class="status-23-banner" style="display: none;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+                <strong>Misdirected Claim Alert (Status 23):</strong> Payer reported not our claim and forwarded to <strong>Aetna (Payer ID: 60054)</strong>. Please verify and update patient master coverage order in <strong>EZ-CAP (Host)</strong>. This line is excluded from primary adjudication posting.
+            </div>
+        </div>
+
+        <div class="claim-accordion-header">
+            <div>
+                $1,000.00 for Claim 20261208-000000049; REGRESSION, FNAME; REGRESSION; 2026120217132HOTFIXPAT013
+                <span id="screen1-badge" class="badge badge-crossover" style="margin-left: 8px;">
+                    <i class="fa-solid fa-share"></i> Crossover Forwarded
+                </span>
+            </div>
+            <div>
+                <span>Payment</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left: 6px;"></i>
+            </div>
+        </div>
+
+        <!-- Claim Block Form: Row 1 & Row 2 with TWO DISTINCT FIELDS -->
+        <div class="claim-input-rows">
+            <div class="input-row">
+                <input type="text" class="cgt-input" value="20261208-000000049" readonly style="width: 140px; font-weight: 600;">
+                <button class="cgt-btn-outline">Change</button>
+                <button class="cgt-btn-outline">Clear</button>
+            </div>
+
+            <div class="input-row">
+                <div class="cgt-input-field">
+                    <label>Patient Name</label>
+                    <input type="text" class="cgt-input" value="HOSHINO, PACO" readonly style="width: 140px;">
+                </div>
+                <div class="cgt-input-field">
+                    <label>Member ID</label>
+                    <input type="text" class="cgt-input" value="2026120217132HOTFIXP..." readonly style="width: 150px;">
+                </div>
+                <div class="cgt-input-field">
+                    <label>ICN Number</label>
+                    <input type="text" class="cgt-input" placeholder="ICN Number" value="" style="width: 110px;">
+                </div>
+
+                <!-- NEW FIELD 1: Incoming Claim Status (Raw CLP02 + Description) -->
+                <div class="cgt-input-field">
+                    <label style="color: #0284c7;">Incoming Claim Status</label>
+                    <input type="text" id="screen1-incoming-status" class="cgt-input" value="19 - Processed as Primary, Forwarded" readonly style="width: 230px; font-weight: 700; background: #f0f9ff; border-color: #bae6fd; color: #0369a1;">
+                </div>
+
+                <!-- EXISTING FIELD 2: Payer Sequence (Numeric Sequence 1, 2, 3) -->
+                <div class="cgt-input-field">
+                    <label style="color: #0284c7;">Payer Sequence</label>
+                    <select id="screen1-payer-seq" class="cgt-input" style="width: 160px; font-weight: 600;">
+                        <option value="1" selected>Processed As Primary</option>
+                        <option value="2">Processed As Secondary</option>
+                        <option value="3">Processed As Tertiary</option>
+                        <option value="0">Undetermined</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <table class="ar-grid-table">
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>REND PROV</th>
+                    <th>Serv Date</th>
+                    <th>Dis-Type</th>
+                    <th>PROC</th>
+                    <th>MODS</th>
+                    <th class="text-right">Billed</th>
+                    <th class="text-right">Eligible</th>
+                    <th class="text-right">Allowed</th>
+                    <th class="text-right">Deductible</th>
+                    <th class="text-right">Co-Ins</th>
+                    <th class="text-right">Co-Pay</th>
+                    <th class="text-right">Adjustments</th>
+                    <th>GRP</th>
+                    <th>RC</th>
+                    <th>RARC</th>
+                    <th class="text-right">Paid</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><i class="fa-solid fa-triangle-exclamation" style="color: #eab308;"></i> 1</td>
+                    <td>REGRESSION, FNA...</td>
+                    <td>01/10/2025</td>
+                    <td>
+                        <select class="cgt-input" style="padding: 1px 2px; height: 20px;">
+                            <option>Payment</option>
+                            <option>Reversal</option>
+                        </select>
+                    </td>
+                    <td>27269</td>
+                    <td>MO...</td>
+                    <td class="text-right">1200.00</td>
+                    <td class="text-right">87000.00</td>
+                    <td class="text-right" id="screen1-grid-allowed">0.00</td>
+                    <td class="text-right">50.00</td>
+                    <td class="text-right">50.00</td>
+                    <td class="text-right">50.00</td>
+                    <td class="text-right" id="screen1-grid-adj">50.00</td>
+                    <td id="screen1-grid-grp">CO</td>
+                    <td id="screen1-grid-rc">45</td>
+                    <td><i class="fa-solid fa-magnifying-glass" style="color: #6b7280;"></i></td>
+                    <td class="text-right" id="screen1-grid-paid"><strong>1000.00</strong></td>
+                    <td><i class="fa-solid fa-trash" style="color: #9ca3af;"></i></td>
+                </tr>
+                <tr class="totals-row">
+                    <td colspan="6" style="text-align: right; padding-right: 10px;">Claim Totals:</td>
+                    <td class="text-right">$1,200.00</td>
+                    <td class="text-right">$87,000.00</td>
+                    <td class="text-right" id="screen1-total-allowed">$0.00</td>
+                    <td class="text-right">$50.00</td>
+                    <td class="text-right">$50.00</td>
+                    <td class="text-right">$50.00</td>
+                    <td class="text-right" id="screen1-total-adj">$50.00</td>
+                    <td colspan="3"></td>
+                    <td class="text-right" id="screen1-total-paid"><strong>$1,000.00</strong></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- =========================================================================
+         SCREEN 2: DISTRIBUTION PREVIEW
+    ========================================================================= -->
+    <div id="screen-preview" class="screen-container">
+        <div class="screen-mode-title">
+            <span>SCREEN 2: Distribution Preview Drawer (`DistributionPreview.razor`)</span>
+            <span style="font-weight: normal; opacity: 0.8;">Shows 4-Column Summary with Incoming Status + Payer Sequence</span>
+        </div>
+
+        <div id="screen2-banner-23" class="status-23-banner" style="display: none; margin: 10px 16px 0 16px;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+                <strong>Misdirected Claim Alert (Status 23):</strong> Forwarded to <strong>Aetna (Payer ID: 60054)</strong>. Update patient coverage in <strong>EZ-CAP (Host)</strong>.
+            </div>
+        </div>
+
+        <div class="preview-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <h3 class="preview-card-title">Distribution Preview</h3>
+                <span id="screen2-badge" class="badge badge-crossover">
+                    <i class="fa-solid fa-share"></i> Crossover Forwarded
+                </span>
+            </div>
+
+            <div class="preview-grid-4col">
+                <!-- Column 1 -->
+                <div class="preview-col">
+                    <p><span class="preview-label">Claim Number:</span> <span class="preview-val">20261208-000000049</span></p>
+                    <p><span class="preview-label">Distribution Type:</span> <span class="preview-val">Payment</span></p>
+                    <p><span class="preview-label">Distribution ID:</span> <span class="preview-val">CRPCVCP-20261208-000000112</span></p>
+                    <p><span class="preview-label">Provider Name:</span> <span class="preview-val">REGRESSION, FNAME</span></p>
+                    <p><span class="preview-label">National Provider ID:</span> <span class="preview-val">1111111112</span></p>
+                    <p><span class="preview-label">Patient Name:</span> <span class="preview-val">HOSHINO, PACO</span></p>
+                    <p><span class="preview-label">Member ID:</span> <span class="preview-val">2026120217132HOTFIXPAT013</span></p>
+                </div>
+
+                <!-- Column 2 (Where both fields live) -->
+                <div class="preview-col">
+                    <p><span class="preview-label">Payment Number:</span> <a href="#" style="color: #0284c7; font-weight: 600;">CRPCVCP-20261208-000000007</a></p>
+                    <p><span class="preview-label">Matched Bundle ID:</span> <a href="#" style="color: #0284c7; font-weight: 600;">View</a></p>
+                    
+                    <!-- FIELD 1: Incoming Claim Status -->
+                    <p style="background: #f0f9ff; padding: 2px 4px; border-radius: 2px; border: 1px solid #bae6fd;">
+                        <span class="preview-label" style="color: #0284c7; font-weight: 700;">Incoming Status:</span> 
+                        <span id="screen2-incoming-status" class="preview-val" style="color: #0369a1;">19 - Processed as Primary, Forwarded</span>
+                    </p>
+
+                    <!-- FIELD 2: Payer Sequence -->
+                    <p><span class="preview-label">Payer Sequence:</span> <span id="screen2-payer-seq" class="preview-val">1</span></p>
+                    
+                    <p><span class="preview-label">Status:</span> <span class="preview-val" id="screen2-status">ReadyToPost</span></p>
+                    <p><span class="preview-label">DOS From:</span> <span class="preview-val">01/10/2025</span></p>
+                    <p><span class="preview-label">Procedure Code:</span> <span class="preview-val">27269</span></p>
+                    <p><span class="preview-label">Modifiers:</span> <span class="preview-val">--</span></p>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="preview-col">
+                    <p><span class="preview-label">Billed:</span> <span class="preview-val">$1,200.00</span></p>
+                    <p><span class="preview-label">Allowed:</span> <span class="preview-val" id="screen2-allowed">--</span></p>
+                    <p><span class="preview-label">Deductible:</span> <span class="preview-val">$50.00</span></p>
+                    <p><span class="preview-label">Co-Ins:</span> <span class="preview-val">$50.00</span></p>
+                    <p><span class="preview-label">Co-Pay:</span> <span class="preview-val">$50.00</span></p>
+                    <p><span class="preview-label">Paid/Applied Amount:</span> <span class="preview-val" id="screen2-paid">$1,000.00</span></p>
+                    <p><span class="preview-label">Created On:</span> <span class="preview-val">12/08/2026</span></p>
+                </div>
+
+                <!-- Column 4 (Adjustments Table + View Details button) -->
+                <div class="preview-col">
+                    <span class="preview-label" style="font-weight: 700;">Adjustments</span>
+                    <table class="eob-table">
+                        <thead>
+                            <tr>
+                                <th>EOB Grc</th>
+                                <th>EOB Rea</th>
+                                <th>EOB Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="screen2-eob-grp">CO</td>
+                                <td id="screen2-eob-rea">45</td>
+                                <td id="screen2-eob-amt">$50.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="preview-bottom-actions">
+                        <button class="btn-view-details" onclick="showScreen('screen-details', document.getElementById('btn-screen3'))">View Details &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         SCREEN 3: DISTRIBUTION DETAILS
+    ========================================================================= -->
+    <div id="screen-details" class="screen-container">
+        <div class="screen-mode-title">
+            <span>SCREEN 3: Distribution Details Page (`DistributionDetailAuthorizedView.razor`)</span>
+            <span style="font-weight: normal; opacity: 0.8;">Shows Split View: Left Pane Details + Right Pane Events Audit Trail</span>
+        </div>
+
+        <div id="screen3-banner-23" class="status-23-banner" style="display: none; margin: 10px 16px 0 16px;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+                <strong>Misdirected Claim Alert (Status 23):</strong> Forwarded to <strong>Aetna (Payer ID: 60054)</strong>. Verify and update patient coverage in <strong>EZ-CAP (Host)</strong>. This distribution cannot be posted as a valid prior adjudication.
+            </div>
+        </div>
+
+        <div class="dist-details-wrapper">
+            <!-- Left Pane: Metadata, Claim Details, Patient Details -->
+            <div class="dist-left-pane">
+                <div class="details-header-title">
+                    <span>Distribution Details</span>
+                    <span id="screen3-badge" class="badge badge-crossover">
+                        <i class="fa-solid fa-share"></i> Crossover Forwarded
+                    </span>
+                </div>
+
+                <table class="meta-list-table">
+                    <tbody>
+                        <tr>
+                            <td>Distribution Type:</td>
+                            <td>Payment</td>
+                        </tr>
+                        <tr>
+                            <td>Distribution ID:</td>
+                            <td>CRPCVCP-20261208-000000112</td>
+                        </tr>
+                        <tr>
+                            <td>Payment Number:</td>
+                            <td><a href="#" style="color: #0284c7; font-weight: 600;">CRPCVCP-20261208-000000007</a></td>
+                        </tr>
+                        <tr>
+                            <td>Matched Bundle ID:</td>
+                            <td><a href="#" style="color: #0284c7; font-weight: 600;">View</a></td>
+                        </tr>
+
+                        <!-- NEW FIELD 1: Incoming Claim Status -->
+                        <tr style="background: #f0f9ff;">
+                            <td style="color: #0284c7; font-weight: 700;">Incoming Claim Status:</td>
+                            <td id="screen3-incoming-status" style="color: #0369a1; font-weight: 700;">19 - Processed as Primary, Forwarded</td>
+                        </tr>
+
+                        <!-- EXISTING FIELD 2: Payer Sequence -->
+                        <tr>
+                            <td>Payer Sequence:</td>
+                            <td id="screen3-payer-seq">1</td>
+                        </tr>
+
+                        <tr>
+                            <td>Status:</td>
+                            <td id="screen3-status">ReadyToPost</td>
+                        </tr>
+                        <tr>
+                            <td>Created By:</td>
+                            <td>robin.tiwari@cedargate.com</td>
+                        </tr>
+                        <tr>
+                            <td>Created On:</td>
+                            <td>12/08/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="details-sub-header">Claim Details</div>
+                <div class="two-col-details">
+                    <div>
+                        <p><span class="meta-label">Claim Number:</span> <strong>20261208-000000049</strong></p>
+                        <p><span class="meta-label">Claim Payment Amount:</span> <strong id="screen3-claim-paid">$1,000.00</strong></p>
+                        <p><span class="meta-label">Payer Claim Control Number:</span> --</p>
+                        <p><span class="meta-label">Statement From Date:</span> 01/10/2025</p>
+                        <p><span class="meta-label">Claim Received Date:</span> 12/31/2025</p>
+                    </div>
+                    <div>
+                        <p><span class="meta-label">Total Claim Charge Amount:</span> <strong>$1,200.00</strong></p>
+                        <p><span class="meta-label">Patient Responsibility Amount:</span> <strong>$150.00</strong></p>
+                        <p><span class="meta-label">Facility Type Code:</span> --</p>
+                        <p><span class="meta-label">Statement To Date:</span> 01/12/2025</p>
+                    </div>
+                </div>
+
+                <div class="details-sub-header">Patient Details</div>
+                <div class="two-col-details">
+                    <div>
+                        <p><span class="meta-label">Name:</span> <strong>HOSHINO, PACO</strong></p>
+                    </div>
+                    <div>
+                        <p><span class="meta-label">Member Identifier:</span> <strong>2026120217132HOTFIXPAT013</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Pane: Events & Distribution History Tabs -->
+            <div class="dist-right-pane">
+                <div class="events-tab-bar">
+                    <div class="events-tab-links">
+                        <span class="active">Events</span>
+                        <span style="color: #6b7280; cursor: pointer;">Distribution History</span>
+                    </div>
+                    <div style="display: flex; gap: 4px;">
+                        <button class="cgt-btn-outline" style="font-size: 10px; height: 20px;">Expand All</button>
+                        <button class="cgt-btn-outline" style="font-size: 10px; height: 20px;">Collapse All</button>
+                    </div>
+                </div>
+
+                <!-- Event Accordion Items -->
+                <div class="accordion-item">
+                    <span>ROBIN.TIWARI@CEDARGATE.COM CREATED AT 12/08/2026 05:40:17 AM</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </div>
+                <div class="accordion-item">
+                    <span>ROBIN.TIWARI@CEDARGATE.COM BEGINPOST AT 12/08/2026 05:40:25 AM</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </div>
+                <div class="accordion-item" style="border-left: 3px solid #0284c7;">
+                    <span id="screen3-event-crossover">SYSTEM: CLAIM FORWARDED BY PAYER (STATUS 19) TO SECONDARY</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </div>
+                <div class="accordion-item">
+                    <span>SYSTEM PROCESSED AT 12/08/2026 05:40:28 AM</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </div>
+                <div class="accordion-item">
+                    <span>SYSTEM MATCHED AT 12/08/2026 05:40:29 AM</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen Footer -->
+    <footer class="app-footer">
+        <span>&copy; 2026 - Cedar Gate</span>
+        <span>Version: feature/ECE-17215-ar-retain</span>
+    </footer>
+
+    <!-- Tested Tab & Scenario Controller -->
+    <script>
+        function showScreen(screenId, btnElement) {
+            // Hide all containers
+            var containers = document.querySelectorAll('.screen-container');
+            for (var i = 0; i < containers.length; i++) {
+                containers[i].classList.remove('active');
+            }
+
+            // Un-highlight all tab buttons
+            var buttons = document.querySelectorAll('.screen-tab-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('active');
+            }
+
+            // Show target screen
+            var target = document.getElementById(screenId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Highlight clicked button
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+        }
+
+        function showAllScreens(btnElement) {
+            // Show all containers stacked
+            var containers = document.querySelectorAll('.screen-container');
+            for (var i = 0; i < containers.length; i++) {
+                containers[i].classList.add('active');
+            }
+
+            // Un-highlight all tab buttons
+            var buttons = document.querySelectorAll('.screen-tab-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('active');
+            }
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+        }
+
+        var scenarios = {
+            '19': {
+                incomingStatus: '19 - Processed as Primary, Forwarded',
+                payerSeqText: 'Processed As Primary',
+                payerSeqNum: '1',
+                badgeText: '<i class="fa-solid fa-share"></i> Crossover Forwarded',
+                badgeClass: 'badge-crossover',
+                paid: '$1,000.00',
+                allowed: '$0.00',
+                adj: '$50.00',
+                grp: 'CO',
+                rc: '45',
+                show23: false,
+                status: 'ReadyToPost',
+                eventMsg: 'SYSTEM: CLAIM FORWARDED BY PAYER (STATUS 19) TO SECONDARY'
+            },
+            '4': {
+                incomingStatus: '4 - Denied',
+                payerSeqText: 'Processed As Primary',
+                payerSeqNum: '1',
+                badgeText: '<i class="fa-solid fa-ban"></i> Claim Denied',
+                badgeClass: 'badge-denied',
+                paid: '$0.00',
+                allowed: '$0.00',
+                adj: '$1,200.00',
+                grp: 'CO',
+                rc: '29',
+                show23: false,
+                status: 'Denied',
+                eventMsg: 'SYSTEM: CLAIM DENIED ($0.00 PAID). REASON: CO-29 TIMELY FILING'
+            },
+            '23': {
+                incomingStatus: '23 - Not Our Claim, Forwarded',
+                payerSeqText: 'Undetermined',
+                payerSeqNum: '0',
+                badgeText: '<i class="fa-solid fa-share"></i> Crossover Forwarded',
+                badgeClass: 'badge-misdirected',
+                paid: '$0.00',
+                allowed: '$0.00',
+                adj: '$1,200.00',
+                grp: 'OA',
+                rc: '109',
+                show23: true,
+                status: 'StagedForReview',
+                eventMsg: 'SYSTEM: MISDIRECTED CLAIM FORWARDED TO AETNA (60054). EZ-CAP ACTION REQUIRED.'
+            },
+            '20': {
+                incomingStatus: '20 - Processed as Secondary, Forwarded',
+                payerSeqText: 'Processed As Secondary',
+                payerSeqNum: '2',
+                badgeText: '<i class="fa-solid fa-share"></i> Crossover Forwarded',
+                badgeClass: 'badge-crossover',
+                paid: '$45.00',
+                allowed: '$180.00',
+                adj: '$15.00',
+                grp: 'PR',
+                rc: '2',
+                show23: false,
+                status: 'ReadyToPost',
+                eventMsg: 'SYSTEM: CLAIM FORWARDED BY SECONDARY (STATUS 20) TO TERTIARY'
+            },
+            '25': {
+                incomingStatus: '25 - Predetermination Pricing Only',
+                payerSeqText: 'Processed As Primary',
+                payerSeqNum: '1',
+                badgeText: '<i class="fa-solid fa-circle-info"></i> Predetermination',
+                badgeClass: 'badge-info',
+                paid: '$0.00',
+                allowed: '$1,100.00',
+                adj: '$100.00',
+                grp: 'PR',
+                rc: '1',
+                show23: false,
+                status: 'InformationalOnly',
+                eventMsg: 'SYSTEM: PREDETERMINATION ADVICE RECEIVED. NO PAYMENT DISBURSED.'
+            }
+        };
+
+        function applyScenario(code) {
+            var data = scenarios[code];
+            if (!data) return;
+
+            // 1. Payment Distribution Screen updates
+            document.getElementById('screen1-incoming-status').value = data.incomingStatus;
+            document.getElementById('screen1-payer-seq').value = data.payerSeqNum;
+            document.getElementById('screen1-badge').innerHTML = data.badgeText;
+            document.getElementById('screen1-badge').className = 'badge ' + data.badgeClass;
+            document.getElementById('screen1-banner-23').style.display = data.show23 ? 'flex' : 'none';
+            document.getElementById('screen1-grid-paid').innerHTML = '<strong>' + data.paid.replace('$', '') + '</strong>';
+            document.getElementById('screen1-grid-adj').textContent = data.adj.replace('$', '');
+            document.getElementById('screen1-grid-grp').textContent = data.grp;
+            document.getElementById('screen1-grid-rc').textContent = data.rc;
+            document.getElementById('screen1-total-paid').innerHTML = '<strong>' + data.paid + '</strong>';
+            document.getElementById('screen1-summary-paid').textContent = data.paid;
+
+            // 2. Distribution Preview updates
+            document.getElementById('screen2-incoming-status').textContent = data.incomingStatus;
+            document.getElementById('screen2-payer-seq').textContent = data.payerSeqNum;
+            document.getElementById('screen2-status').textContent = data.status;
+            document.getElementById('screen2-paid').textContent = data.paid;
+            document.getElementById('screen2-badge').innerHTML = data.badgeText;
+            document.getElementById('screen2-badge').className = 'badge ' + data.badgeClass;
+            document.getElementById('screen2-banner-23').style.display = data.show23 ? 'flex' : 'none';
+            document.getElementById('screen2-eob-grp').textContent = data.grp;
+            document.getElementById('screen2-eob-rea').textContent = data.rc;
+            document.getElementById('screen2-eob-amt').textContent = data.adj;
+
+            // 3. Distribution Details updates
+            document.getElementById('screen3-incoming-status').textContent = data.incomingStatus;
+            document.getElementById('screen3-payer-seq').textContent = data.payerSeqNum;
+            document.getElementById('screen3-status').textContent = data.status;
+            document.getElementById('screen3-claim-paid').textContent = data.paid;
+            document.getElementById('screen3-badge').innerHTML = data.badgeText;
+            document.getElementById('screen3-badge').className = 'badge ' + data.badgeClass;
+            document.getElementById('screen3-banner-23').style.display = data.show23 ? 'flex' : 'none';
+            document.getElementById('screen3-event-crossover').textContent = data.eventMsg;
+        }
+
+        // Initialize default scenario
+        applyScenario('19');
+    </script>
+</body>
+</html>
