@@ -22,22 +22,22 @@
             --cgt-input-bg: #ffffff;
             --cgt-btn-blue: #0284c7;
             
-            /* Status Badges */
-            --badge-crossover-bg: #e0f2fe;
-            --badge-crossover-text: #0284c7;
-            --badge-crossover-border: #bae6fd;
+            /* Status Colors */
+            --status-crossover: #0284c7;
+            --status-crossover-bg: #f0f9ff;
+            --status-crossover-border: #bae6fd;
             
-            --badge-denied-bg: #fee2e2;
-            --badge-denied-text: #dc2626;
-            --badge-denied-border: #fecaca;
+            --status-denied: #dc2626;
+            --status-denied-bg: #fef2f2;
+            --status-denied-border: #fecaca;
             
-            --badge-warn-bg: #fef3c7;
-            --badge-warn-text: #d97706;
-            --badge-warn-border: #fde68a;
+            --status-misdirected: #d97706;
+            --status-misdirected-bg: #fffbeb;
+            --status-misdirected-border: #fde68a;
 
-            --badge-info-bg: #f3e8ff;
-            --badge-info-text: #7e22ce;
-            --badge-info-border: #e9d5ff;
+            --status-info: #7e22ce;
+            --status-info-bg: #faf5ff;
+            --status-info-border: #e9d5ff;
         }
 
         * {
@@ -141,41 +141,27 @@
             border-bottom: 1px solid #334155;
         }
 
-        /* Status Badges */
-        .badge {
+        /* Inline Status Warning/Alert Icons with Tooltips */
+        .status-input-wrapper {
+            position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 1.2;
-            vertical-align: middle;
         }
 
-        .badge-crossover {
-            background-color: var(--badge-crossover-bg);
-            color: var(--badge-crossover-text);
-            border: 1px solid var(--badge-crossover-border);
+        .status-input-wrapper input {
+            padding-right: 24px !important;
         }
 
-        .badge-denied {
-            background-color: var(--badge-denied-bg);
-            color: var(--badge-denied-text);
-            border: 1px solid var(--badge-denied-border);
+        .status-indicator-icon {
+            position: absolute;
+            right: 6px;
+            font-size: 12px;
+            cursor: help;
+            transition: transform 0.15s ease;
         }
 
-        .badge-misdirected {
-            background-color: var(--badge-warn-bg);
-            color: var(--badge-warn-text);
-            border: 1px solid var(--badge-warn-border);
-        }
-
-        .badge-info {
-            background-color: var(--badge-info-bg);
-            color: var(--badge-info-text);
-            border: 1px solid var(--badge-info-border);
+        .status-indicator-icon:hover {
+            transform: scale(1.2);
         }
 
         /* Status 23 Warning Banner */
@@ -597,7 +583,7 @@
     <div id="screen-blocks" class="screen-container active">
         <div class="screen-mode-title">
             <span>SCREEN 1: Payment Distribution Screen (`PaymentDistributionBlocks.razor` & `GridForm.razor`)</span>
-            <span style="font-weight: normal; opacity: 0.8;">Shows Claim Header with Incoming Status + Payer Sequence</span>
+            <span style="font-weight: normal; opacity: 0.8;">Clean Claim Header + Inline Status Indicator Icon &amp; Tooltip</span>
         </div>
 
         <div class="payment-top-bar">
@@ -658,12 +644,10 @@
             </div>
         </div>
 
+        <!-- Clean Claim Accordion Header (No duplicate pill badge) -->
         <div class="claim-accordion-header">
             <div>
                 $1,000.00 for Claim 20261208-000000049; REGRESSION, FNAME; REGRESSION; 2026120217132HOTFIXPAT013
-                <span id="screen1-badge" class="badge badge-crossover" style="margin-left: 8px;">
-                    <i class="fa-solid fa-share"></i> Crossover Forwarded
-                </span>
             </div>
             <div>
                 <span>Payment</span>
@@ -671,7 +655,7 @@
             </div>
         </div>
 
-        <!-- Claim Block Form: Row 1 & Row 2 with TWO DISTINCT FIELDS -->
+        <!-- Claim Block Form: Row 1 & Row 2 with INLINE INDICATOR ICON -->
         <div class="claim-input-rows">
             <div class="input-row">
                 <input type="text" class="cgt-input" value="20261208-000000049" readonly style="width: 140px; font-weight: 600;">
@@ -693,10 +677,13 @@
                     <input type="text" class="cgt-input" placeholder="ICN Number" value="" style="width: 110px;">
                 </div>
 
-                <!-- FIELD 1: Incoming Claim Status -->
+                <!-- FIELD 1: Incoming Claim Status with INLINE WARNING/STATUS ICON -->
                 <div class="cgt-input-field">
                     <label style="color: #0284c7;">Incoming Claim Status</label>
-                    <input type="text" id="screen1-incoming-status" class="cgt-input" value="19 - Processed as Primary, Forwarded" readonly style="width: 230px; font-weight: 700; background: #f0f9ff; border-color: #bae6fd; color: #0369a1;">
+                    <div class="status-input-wrapper">
+                        <input type="text" id="screen1-incoming-status" class="cgt-input" value="19 - Processed as Primary, Forwarded" readonly style="width: 245px; font-weight: 700; background: #f0f9ff; border-color: #bae6fd; color: #0284c7;">
+                        <i id="screen1-status-icon" class="fa-solid fa-share status-indicator-icon" style="color: #0284c7;" title="Payer processed claim and automatically forwarded via crossover to secondary payer."></i>
+                    </div>
                 </div>
 
                 <!-- FIELD 2: Payer Sequence -->
@@ -795,9 +782,6 @@
         <div class="preview-card">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
                 <h3 class="preview-card-title">Distribution Preview</h3>
-                <span id="screen2-badge" class="badge badge-crossover">
-                    <i class="fa-solid fa-share"></i> Crossover Forwarded
-                </span>
             </div>
 
             <div class="preview-grid-4col">
@@ -815,9 +799,12 @@
                     <p><span class="preview-label">Payment Number:</span> <a href="#" style="color: #0284c7; font-weight: 600;">CRPCVCP-20261208-000000007</a></p>
                     <p><span class="preview-label">Matched Bundle ID:</span> <a href="#" style="color: #0284c7; font-weight: 600;">View</a></p>
                     
-                    <p style="background: #f0f9ff; padding: 2px 4px; border-radius: 2px; border: 1px solid #bae6fd;">
-                        <span class="preview-label" style="color: #0284c7; font-weight: 700;">Incoming Status:</span> 
-                        <span id="screen2-incoming-status" class="preview-val" style="color: #0369a1;">19 - Processed as Primary, Forwarded</span>
+                    <p style="background: #f0f9ff; padding: 3px 6px; border-radius: 2px; border: 1px solid #bae6fd; display: flex; align-items: center; justify-content: space-between;">
+                        <span>
+                            <span class="preview-label" style="color: #0284c7; font-weight: 700;">Incoming Status:</span> 
+                            <span id="screen2-incoming-status" class="preview-val" style="color: #0284c7;">19 - Processed as Primary, Forwarded</span>
+                        </span>
+                        <i id="screen2-status-icon" class="fa-solid fa-share" style="color: #0284c7; font-size: 12px;" title="Payer processed claim and automatically forwarded via crossover to secondary payer."></i>
                     </p>
 
                     <p><span class="preview-label">Payer Sequence:</span> <span id="screen2-payer-seq" class="preview-val">1</span></p>
@@ -883,9 +870,6 @@
             <div class="dist-left-pane">
                 <div class="details-header-title">
                     <span>Distribution Details</span>
-                    <span id="screen3-badge" class="badge badge-crossover">
-                        <i class="fa-solid fa-share"></i> Crossover Forwarded
-                    </span>
                 </div>
 
                 <table class="meta-list-table">
@@ -909,7 +893,10 @@
 
                         <tr style="background: #f0f9ff;">
                             <td style="color: #0284c7; font-weight: 700;">Incoming Claim Status:</td>
-                            <td id="screen3-incoming-status" style="color: #0369a1; font-weight: 700;">19 - Processed as Primary, Forwarded</td>
+                            <td>
+                                <span id="screen3-incoming-status" style="color: #0284c7; font-weight: 700;">19 - Processed as Primary, Forwarded</span>
+                                <i id="screen3-status-icon" class="fa-solid fa-share" style="color: #0284c7; margin-left: 6px;" title="Payer processed claim and automatically forwarded via crossover to secondary payer."></i>
+                            </td>
                         </tr>
 
                         <tr>
@@ -1045,8 +1032,12 @@
                 incomingStatus: '19 - Processed as Primary, Forwarded',
                 payerSeqText: 'Processed As Primary',
                 payerSeqNum: '1',
-                badgeText: '<i class="fa-solid fa-share"></i> Crossover Forwarded',
-                badgeClass: 'badge-crossover',
+                iconClass: 'fa-solid fa-share',
+                iconColor: '#0284c7',
+                iconTitle: 'Payer processed claim and automatically forwarded via crossover to secondary payer.',
+                statusColor: '#0284c7',
+                statusBg: '#f0f9ff',
+                statusBorder: '#bae6fd',
                 paid: '$1,000.00',
                 allowed: '$0.00',
                 adj: '$50.00',
@@ -1060,8 +1051,12 @@
                 incomingStatus: '4 - Denied',
                 payerSeqText: 'Processed As Primary',
                 payerSeqNum: '1',
-                badgeText: '<i class="fa-solid fa-ban"></i> Claim Denied',
-                badgeClass: 'badge-denied',
+                iconClass: 'fa-solid fa-circle-exclamation',
+                iconColor: '#dc2626',
+                iconTitle: 'Claim Denied by payer ($0.00 paid). Review CARC/RARC adjustment codes.',
+                statusColor: '#dc2626',
+                statusBg: '#fef2f2',
+                statusBorder: '#fecaca',
                 paid: '$0.00',
                 allowed: '$0.00',
                 adj: '$1,200.00',
@@ -1075,8 +1070,12 @@
                 incomingStatus: '23 - Not Our Claim, Forwarded',
                 payerSeqText: 'Undetermined',
                 payerSeqNum: '0',
-                badgeText: '<i class="fa-solid fa-share"></i> Crossover Forwarded',
-                badgeClass: 'badge-misdirected',
+                iconClass: 'fa-solid fa-triangle-exclamation',
+                iconColor: '#d97706',
+                iconTitle: 'Misdirected Claim: Payer reported not covered and forwarded. Verify coverage in EZ-CAP.',
+                statusColor: '#d97706',
+                statusBg: '#fffbeb',
+                statusBorder: '#fde68a',
                 paid: '$0.00',
                 allowed: '$0.00',
                 adj: '$1,200.00',
@@ -1090,8 +1089,12 @@
                 incomingStatus: '20 - Processed as Secondary, Forwarded',
                 payerSeqText: 'Processed As Secondary',
                 payerSeqNum: '2',
-                badgeText: '<i class="fa-solid fa-share"></i> Crossover Forwarded',
-                badgeClass: 'badge-crossover',
+                iconClass: 'fa-solid fa-share',
+                iconColor: '#0284c7',
+                iconTitle: 'Payer processed secondary claim and automatically forwarded via crossover to tertiary payer.',
+                statusColor: '#0284c7',
+                statusBg: '#f0f9ff',
+                statusBorder: '#bae6fd',
                 paid: '$45.00',
                 allowed: '$180.00',
                 adj: '$15.00',
@@ -1105,8 +1108,12 @@
                 incomingStatus: '25 - Predetermination Pricing Only',
                 payerSeqText: 'Processed As Primary',
                 payerSeqNum: '1',
-                badgeText: '<i class="fa-solid fa-circle-info"></i> Predetermination',
-                badgeClass: 'badge-crossover',
+                iconClass: 'fa-solid fa-circle-info',
+                iconColor: '#7e22ce',
+                iconTitle: 'Predetermination pricing advisory only. No payment disbursed.',
+                statusColor: '#7e22ce',
+                statusBg: '#faf5ff',
+                statusBorder: '#e9d5ff',
                 paid: '$0.00',
                 allowed: '$1,100.00',
                 adj: '$100.00',
@@ -1123,10 +1130,18 @@
             if (!data) return;
 
             // 1. Payment Distribution Screen updates
-            document.getElementById('screen1-incoming-status').value = data.incomingStatus;
+            var s1Input = document.getElementById('screen1-incoming-status');
+            s1Input.value = data.incomingStatus;
+            s1Input.style.color = data.statusColor;
+            s1Input.style.background = data.statusBg;
+            s1Input.style.borderColor = data.statusBorder;
+
+            var s1Icon = document.getElementById('screen1-status-icon');
+            s1Icon.className = data.iconClass + ' status-indicator-icon';
+            s1Icon.style.color = data.iconColor;
+            s1Icon.title = data.iconTitle;
+
             document.getElementById('screen1-payer-seq').value = data.payerSeqNum;
-            document.getElementById('screen1-badge').innerHTML = data.badgeText;
-            document.getElementById('screen1-badge').className = 'badge ' + data.badgeClass;
             document.getElementById('screen1-banner-23').style.display = data.show23 ? 'flex' : 'none';
             document.getElementById('screen1-grid-paid').innerHTML = '<strong>' + data.paid.replace('$', '') + '</strong>';
             document.getElementById('screen1-grid-adj').textContent = data.adj.replace('$', '');
@@ -1136,24 +1151,36 @@
             document.getElementById('screen1-summary-paid').textContent = data.paid;
 
             // 2. Distribution Preview updates
-            document.getElementById('screen2-incoming-status').textContent = data.incomingStatus;
+            var s2Status = document.getElementById('screen2-incoming-status');
+            s2Status.textContent = data.incomingStatus;
+            s2Status.style.color = data.statusColor;
+
+            var s2Icon = document.getElementById('screen2-status-icon');
+            s2Icon.className = data.iconClass;
+            s2Icon.style.color = data.iconColor;
+            s2Icon.title = data.iconTitle;
+
             document.getElementById('screen2-payer-seq').textContent = data.payerSeqNum;
             document.getElementById('screen2-status').textContent = data.status;
             document.getElementById('screen2-paid').textContent = data.paid;
-            document.getElementById('screen2-badge').innerHTML = data.badgeText;
-            document.getElementById('screen2-badge').className = 'badge ' + data.badgeClass;
             document.getElementById('screen2-banner-23').style.display = data.show23 ? 'flex' : 'none';
             document.getElementById('screen2-eob-grp').textContent = data.grp;
             document.getElementById('screen2-eob-rea').textContent = data.rc;
             document.getElementById('screen2-eob-amt').textContent = data.adj;
 
             // 3. Distribution Details updates
-            document.getElementById('screen3-incoming-status').textContent = data.incomingStatus;
+            var s3Status = document.getElementById('screen3-incoming-status');
+            s3Status.textContent = data.incomingStatus;
+            s3Status.style.color = data.statusColor;
+
+            var s3Icon = document.getElementById('screen3-status-icon');
+            s3Icon.className = data.iconClass;
+            s3Icon.style.color = data.iconColor;
+            s3Icon.title = data.iconTitle;
+
             document.getElementById('screen3-payer-seq').textContent = data.payerSeqNum;
             document.getElementById('screen3-status').textContent = data.status;
             document.getElementById('screen3-claim-paid').textContent = data.paid;
-            document.getElementById('screen3-badge').innerHTML = data.badgeText;
-            document.getElementById('screen3-badge').className = 'badge ' + data.badgeClass;
             document.getElementById('screen3-banner-23').style.display = data.show23 ? 'flex' : 'none';
             document.getElementById('screen3-event-crossover').textContent = data.eventMsg;
         }
